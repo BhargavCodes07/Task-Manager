@@ -11,7 +11,7 @@
   <img alt="Express" src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white">
   <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white">
-  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB -Atlas-47A248?logo=mongodb&logoColor=white">
+  <img alt="MongoDB" src="https://img.shields.io/badge/ MongoDB-Atlas-47A248?logo=mongodb&logoColor=white">
   <img alt="JWT" src="https://img.shields.io/badge/Auth-JWT-0f766e">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-blue">
 </p>
