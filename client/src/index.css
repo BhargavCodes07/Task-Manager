@@ -1,0 +1,33 @@
+:root{--bg:#eef2f1;--ink:#14262b;--muted:#5d7176;--card:#fff;--line:#d3dddc;--accent:#0f766e;--late:#b42318;
+ --lo:#8aa5a0;--mid:#d99a1e;--hi:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+h1,h2{margin:0}h2{font-size:1.1rem}
+.wrap{max-width:760px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.brand{font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.muted{color:var(--muted)}.center{text-align:center;margin-top:20vh}
+.row{display:flex;gap:.6rem;align-items:center}.wrapRow{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:.7rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem}
+.stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.25rem;color:var(--muted)}
+.stats b{font-size:1.6rem;color:var(--ink);margin-right:.2rem}
+.late,.stats .late b{color:var(--late)}
+label{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.25rem}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem;background:#fff}
+textarea{resize:vertical}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--late)}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.error{color:var(--late);font-weight:600;margin:.5rem 0}
+.filters{margin:1.25rem 0 .75rem}.filters input{flex:1;min-width:160px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.task{display:flex;gap:.6rem;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mid);border-radius:8px;padding:.8rem}
+.task p{margin:.15rem 0}.p-low{border-left-color:var(--lo)}.p-high{border-left-color:var(--hi)}
+.is-done strong{text-decoration:line-through;color:var(--muted)}
+.empty{padding:1rem;text-align:center}
+.auth{max-width:380px;margin:12vh auto 0;padding:0 1rem}.auth .brand{font-size:2rem}.auth .card{margin-top:1.25rem}
+a{color:var(--accent);font-weight:600}
+@media(max-width:560px){.task{flex-wrap:wrap}.task .grow{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
