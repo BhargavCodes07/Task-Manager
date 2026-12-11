@@ -1,5 +1,10 @@
+[README (1).md](https://github.com/user-attachments/files/36229385/README.1.md)
 <p align="center">
   <img src="docs/banner.svg" alt="TaskFlow: a full-stack MERN task and productivity manager" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://task-manager-1-w7x5.onrender.com"><img alt="Live Demo" src="https://img.shields.io/badge/Live_Demo-Open_TaskFlow-46E3B7?style=for-the-badge&logo=render&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -16,7 +21,16 @@
 
 TaskFlow is a full-stack task and productivity manager built with the **MERN** stack. Users create an account, log in with **JWT authentication**, and manage their own tasks through a clean dashboard. Every task is private to its owner, and every API route that touches data is protected.
 
+## Live demo
+
+**Try it here: [task-manager-1-w7x5.onrender.com](https://task-manager-1-w7x5.onrender.com)**
+
+Register with any email and password (at least 8 characters) to get your own private task list. No setup needed.
+
+> Hosted on Render's free tier. If the app has been idle, the first request can take up to a minute while the server wakes up. After that it's fast.
+
 ## Table of contents
+- [Live demo](#live-demo)
 - [Preview](#preview)
 - [Features](#features)
 - [Tech stack](#tech-stack)
@@ -272,14 +286,16 @@ curl -X POST http://localhost:5000/api/tasks \
 
 **Database:** MongoDB Atlas. Allow your host's outbound IPs under Network Access.
 
-**API (Render, Railway or similar)**
+This project is live on **[Render](https://render.com)**.
+
+**API (Render Web Service)**
 - Root directory: `server`, build command `npm install`, start command `npm start`
 - Set `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `CLIENT_URL` (your frontend URL) as environment variables
 
-**Client (Vercel, Netlify or similar)**
+**Client (Render Static Site, Vercel or Netlify)**
 - Root directory: `client`, build command `npm run build`, output directory `dist`
 - Set `VITE_API_URL` to your API URL ending in `/api`
-- Add a rewrite of all routes to `index.html` so React Router works on refresh
+- Add a rewrite of all routes to `index.html` so React Router works on refresh (on Render: **Redirects/Rewrites → Source `/*`, Destination `/index.html`, Action `Rewrite`**)
 
 ## Troubleshooting
 
