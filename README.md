@@ -50,8 +50,8 @@ Create an account with your name, an email and a password of at least 8 characte
 
 <table>
   <tr>
-    <td align="center" width="38%"><b>Log in / Register</b><br><img src="docs/preview-login.svg" alt="Login screen"></td>
-    <td align="center" width="62%"><b>Dashboard</b><br><img src="docs/preview-dashboard.svg" alt="Task dashboard"></td>
+    <td align="center" width="38%"><b>Log in / Register</b><br><img src="docslogin.png" alt="Login screen"></td>
+    <td align="center" width="62%"><b>Dashboard</b><br><img src="docsdashboard.png" alt="Task dashboard"></td>
   </tr>
 </table>
 
