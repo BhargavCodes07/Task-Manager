@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-label="TaskFlow dashboard preview">
+  <rect width="900" height="700" fill="#eef2f1"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#14262b">
+    <text x="60" y="70" font-size="26" font-weight="800" fill="#0f766e">TaskFlow</text>
+    <text x="700" y="68" font-size="15" fill="#5d7176">Bhargav</text>
+    <rect x="770" y="48" width="70" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="805" y="69" font-size="14" font-weight="700" text-anchor="middle">Log out</text>
+
+    <text x="60" y="130" font-size="30" font-weight="800">5</text><text x="82" y="130" font-size="15" fill="#5d7176"> tasks</text>
+    <text x="210" y="130" font-size="30" font-weight="800">2</text><text x="232" y="130" font-size="15" fill="#5d7176"> in progress</text>
+    <text x="420" y="130" font-size="30" font-weight="800">1</text><text x="442" y="130" font-size="15" fill="#5d7176"> done</text>
+    <text x="560" y="130" font-size="30" font-weight="800" fill="#b42318">1</text><text x="582" y="130" font-size="15" fill="#b42318"> overdue</text>
+
+    <rect x="60" y="160" width="780" height="170" rx="10" fill="#fff" stroke="#d3dddc"/>
+    <text x="82" y="192" font-size="17" font-weight="700">Add a task</text>
+    <rect x="82" y="204" width="736" height="34" rx="6" fill="#fff" stroke="#d3dddc"/><text x="94" y="226" font-size="14" fill="#8aa5a0">What needs doing?</text>
+    <rect x="82" y="248" width="150" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="94" y="268" font-size="13">To do</text>
+    <rect x="244" y="248" width="150" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="256" y="268" font-size="13">Medium</text>
+    <rect x="406" y="248" width="150" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="418" y="268" font-size="13">dd/mm/yyyy</text>
+    <rect x="82" y="288" width="104" height="32" rx="6" fill="#0f766e"/><text x="134" y="309" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Add task</text>
+
+    <rect x="60" y="352" width="400" height="34" rx="6" fill="#fff" stroke="#d3dddc"/><text x="72" y="374" font-size="14" fill="#8aa5a0">Search tasks</text>
+    <rect x="472" y="352" width="170" height="34" rx="6" fill="#fff" stroke="#d3dddc"/><text x="484" y="374" font-size="14">Any status</text>
+    <rect x="654" y="352" width="186" height="34" rx="6" fill="#fff" stroke="#d3dddc"/><text x="666" y="374" font-size="14">Any priority</text>
+
+    <g>
+      <rect x="60" y="406" width="780" height="76" rx="8" fill="#fff" stroke="#d3dddc"/><rect x="60" y="406" width="5" height="76" rx="2" fill="#c2410c"/>
+      <text x="82" y="436" font-size="16" font-weight="700">Submit project report</text>
+      <text x="82" y="462" font-size="13" fill="#b42318">high priority · due 08/12/2026 (overdue)</text>
+      <rect x="560" y="428" width="120" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="572" y="448" font-size="13">In progress</text>
+      <rect x="692" y="428" width="50" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="717" y="448" font-size="13" font-weight="700" text-anchor="middle">Edit</text>
+      <rect x="752" y="428" width="70" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="787" y="448" font-size="13" font-weight="700" fill="#b42318" text-anchor="middle">Delete</text>
+    </g>
+    <g>
+      <rect x="60" y="494" width="780" height="76" rx="8" fill="#fff" stroke="#d3dddc"/><rect x="60" y="494" width="5" height="76" rx="2" fill="#d99a1e"/>
+      <text x="82" y="524" font-size="16" font-weight="700">Revise for multivariable calculus exam</text>
+      <text x="82" y="550" font-size="13" fill="#5d7176">medium priority · due 18/12/2026</text>
+      <rect x="560" y="516" width="120" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="572" y="536" font-size="13">To do</text>
+      <rect x="692" y="516" width="50" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="717" y="536" font-size="13" font-weight="700" text-anchor="middle">Edit</text>
+      <rect x="752" y="516" width="70" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="787" y="536" font-size="13" font-weight="700" fill="#b42318" text-anchor="middle">Delete</text>
+    </g>
+    <g>
+      <rect x="60" y="582" width="780" height="76" rx="8" fill="#fff" stroke="#d3dddc"/><rect x="60" y="582" width="5" height="76" rx="2" fill="#8aa5a0"/>
+      <text x="82" y="612" font-size="16" font-weight="700" fill="#5d7176" text-decoration="line-through">Push TaskFlow to GitHub</text>
+      <text x="82" y="638" font-size="13" fill="#5d7176">low priority</text>
+      <rect x="560" y="604" width="120" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="572" y="624" font-size="13">Done</text>
+      <rect x="692" y="604" width="50" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="717" y="624" font-size="13" font-weight="700" text-anchor="middle">Edit</text>
+      <rect x="752" y="604" width="70" height="30" rx="6" fill="#fff" stroke="#d3dddc"/><text x="787" y="624" font-size="13" font-weight="700" fill="#b42318" text-anchor="middle">Delete</text>
+    </g>
+  </g>
+</svg>
