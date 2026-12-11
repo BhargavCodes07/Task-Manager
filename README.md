@@ -24,7 +24,7 @@ TaskFlow is a full-stack task and productivity manager built with the **MERN** s
 
 **Try it here: [task-manager-1-w7x5.onrender.com](https://task-manager-1-w7x5.onrender.com)**
 
-Register with any email and a password of at least 8 characters to get your own private task list. No setup needed.
+Create an account with your name, an email and a password of at least 8 characters to get your own private task list. No setup needed.
 
 > Hosted on Render's free tier. If the app has been idle, the first load can take up to a minute while the server wakes up.
 
@@ -68,7 +68,7 @@ Register with any email and a password of at least 8 characters to get your own 
 - Fields: title, notes, status (`todo`, `in-progress`, `done`), priority (`low`, `medium`, `high`), due date
 - Change a task's status straight from the list
 - Search by title, filter by status and priority
-- Sorted by due date, with overdue tasks highlighted
+- Sorted by due date (soonest first; tasks without a due date are listed first), with overdue tasks highlighted
 
 **Productivity at a glance**
 - Dashboard stats: total, in progress, done and overdue tasks
@@ -92,13 +92,16 @@ Register with any email and a password of at least 8 characters to get your own 
 ## How it works
 
 ### Architecture
+The live app runs as two services on Render: the React client as a static site and the Express API as a web service, which talks to MongoDB Atlas.
+
 ```mermaid
 flowchart LR
-    U[Browser] -->|React app| V[Vite dev server :5173]
-    V -->|"proxy /api"| A[Express API :5000]
-    A -->|Mongoose| M[(MongoDB Atlas)]
-    A --- MW{{"helmet · cors · JWT protect · error handler"}}
+    U["Browser"] -->|HTTPS| C["React client<br/>Render Static Site"]
+    C -->|"REST /api + JWT"| A["Express API<br/>Render Web Service<br/><small>helmet · cors · JWT protect · error handler</small>"]
+    A -->|Mongoose| M[("MongoDB Atlas")]
 ```
+
+When you run it locally, the Vite dev server (port 5173) takes the client's place and forwards `/api` requests to the API on port 5000.
 
 ### Authentication flow
 ```mermaid
@@ -142,9 +145,10 @@ erDiagram
 
 ## Project structure
 ```
-taskflow/
+Task-Manager/
 ├── docs/                      README images
 ├── client/                    React app (Vite)
+│   ├── vercel.json            SPA rewrite (only used if hosted on Vercel)
 │   └── src/
 │       ├── api.js             fetch wrapper that adds the JWT
 │       ├── context/           AuthContext (login, register, logout)
@@ -158,10 +162,13 @@ taskflow/
 │   ├── routes/                /api/auth, /api/tasks
 │   └── server.js              app entry point
 ├── package.json               root scripts
+├── LICENSE
 └── README.md
 ```
 
 ## Getting started
+
+You don't need to install anything to use TaskFlow: just open the [live demo](#live-demo). The steps below are for running your own copy on your computer.
 
 **Requirements:** Node.js 18 or newer, and a MongoDB database (a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works well).
 
@@ -184,28 +191,29 @@ Then open **http://localhost:5173**, create an account and add your first task. 
 
 ### Setting up MongoDB Atlas
 1. Create a free cluster, then go to **Security → Database Access** and add a database user (use a simple alphanumeric password).
-2. Under **Security → Network Access**, add your IP address (use `0.0.0.0/0` for development only).
+2. Under **Security → Network Access**, add your IP address. For the Render deployment you need `0.0.0.0/0` (allow access from anywhere), because Render's free services don't have fixed outbound IPs. Keep a strong database password, since this lets any IP attempt a connection.
 3. Click **Connect → Drivers** on your cluster and copy the connection string.
 4. Put it in `server/.env` as `MONGO_URI`, with `/taskflow` after `.mongodb.net` as the database name.
 
 ## Environment variables
 
-Create `server/.env` (this file is git-ignored and must never be committed):
+Locally, put these in `server/.env` (this file is git-ignored and must never be committed). On Render, add them under your API service's **Environment** tab instead:
 
 | Variable | Required | Description | Example |
 |---|---|---|---|
-| `PORT` | no | API port | `5000` |
+| `PORT` | no | API port. Render sets this automatically, so don't add it there | `5000` |
 | `MONGO_URI` | yes | MongoDB connection string | `mongodb+srv://user:pass@cluster.mongodb.net/taskflow?retryWrites=true&w=majority` |
 | `JWT_SECRET` | yes | Long random string used to sign tokens | generate one below |
 | `JWT_EXPIRES_IN` | no | Token lifetime | `7d` |
-| `CLIENT_URL` | no | Allowed frontend origin(s), comma separated | `http://localhost:5173` |
+| `CLIENT_URL` | yes in production | Allowed frontend origin(s), comma separated, no trailing slash. Must include your live site or the browser blocks requests (CORS) | `http://localhost:5173,https://task-manager-1-w7x5.onrender.com` |
+| `NODE_ENV` | no | Set to `production` on Render so internal error details are hidden from users | `production` |
 
 Generate a strong secret:
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-For production builds of the client, set `VITE_API_URL` (see `client/.env.example`) to your deployed API, for example `https://your-api.onrender.com/api`.
+**Client:** for the live build, set `VITE_API_URL` on the Render static site to your API service's URL followed by `/api` (for example `https://your-api-service.onrender.com/api`). Vite bakes this value in at build time, so after changing it you must redeploy the static site. Locally you can leave it unset, because Vite proxies `/api` to `localhost:5000`.
 
 ### Scripts
 | Command | What it does |
@@ -217,10 +225,11 @@ For production builds of the client, set `VITE_API_URL` (see `client/.env.exampl
 
 ## API reference
 
-Base URL: `http://localhost:5000/api`. Protected endpoints need the header `Authorization: Bearer <token>`.
+Base URL: your Render API service URL followed by `/api` in production, or `http://localhost:5000/api` locally. The examples below use the local URL. Protected endpoints need the header `Authorization: Bearer <token>`.
 
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
+| `GET` | `/health` | no | Health check, returns `{ "ok": true }` |
 | `POST` | `/auth/register` | no | Create an account |
 | `POST` | `/auth/login` | no | Log in |
 | `GET` | `/auth/me` | yes | Get the current user |
@@ -267,8 +276,9 @@ curl -X POST http://localhost:5000/api/tasks \
 |---|---|
 | 400 | Validation failed (for example a missing title) |
 | 401 | Missing, invalid or expired token, or wrong credentials |
-| 404 | Task not found, or it belongs to another user |
+| 404 | Task not found, it belongs to another user, the ID is invalid, or the route doesn't exist |
 | 409 | Email already registered |
+| 500 | Unexpected server error (shown as "Server error" when `NODE_ENV=production`) |
 
 ## Security
 - Passwords are hashed with **bcrypt** and excluded from queries by default.
@@ -283,18 +293,36 @@ curl -X POST http://localhost:5000/api/tasks \
 
 ## Deployment
 
-**Database:** MongoDB Atlas. Allow your host's outbound IPs under Network Access.
+TaskFlow is deployed on **[Render](https://render.com)** as two services, with the database on MongoDB Atlas.
 
-**API (Render, Railway or similar)**
-- Root directory: `server`, build command `npm install`, start command `npm start`
-- Set `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `CLIENT_URL` (your frontend URL) as environment variables
+**Database: MongoDB Atlas**
+- Under Network Access, allow `0.0.0.0/0`. Render's free services don't have fixed outbound IPs, so a single IP won't work.
 
-**Client (Vercel, Netlify or similar)**
-- Root directory: `client`, build command `npm run build`, output directory `dist`
-- Set `VITE_API_URL` to your API URL ending in `/api`
-- Add a rewrite of all routes to `index.html` so React Router works on refresh
+**API: Render Web Service**
+- Root directory `server`, build command `npm install`, start command `npm start`
+- Environment variables: `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the live site, `https://task-manager-1-w7x5.onrender.com`) and `NODE_ENV=production`
+- Render provides `PORT` itself
+
+**Client: Render Static Site** ([live](https://task-manager-1-w7x5.onrender.com))
+- Root directory `client`, build command `npm install && npm run build`, publish directory `dist`
+- Environment variable `VITE_API_URL` = your API service URL ending in `/api`
+- Under **Redirects/Rewrites**, add Source `/*`, Destination `/index.html`, Action **Rewrite**, so React Router pages like `/login` work on refresh. (`client/vercel.json` does the same job on Vercel, but Render ignores it.)
+
+**Free tier note:** Render's free web services go to sleep after about 15 minutes without traffic. The first request after that takes up to a minute while the API starts again.
 
 ## Troubleshooting
+
+**On the live app (Render)**
+
+| Problem | Fix |
+|---|---|
+| First login or sign-up hangs for up to a minute | The free API service was asleep. Wait for it to start; later requests are fast. |
+| Browser console shows a CORS error | `CLIENT_URL` on the API service doesn't exactly match the site's address (`https://task-manager-1-w7x5.onrender.com`, no trailing slash). Fix it and redeploy the API. |
+| Requests go to the wrong address, or "Request failed" on every action | `VITE_API_URL` on the static site is missing or wrong. Set it to the API URL ending in `/api`, then redeploy the static site. |
+| "Not Found" when refreshing `/login` or `/register` | The rewrite rule is missing on the static site. Add `/*` → `/index.html` as a Rewrite. |
+| API deploy fails with `MongoDB connection failed` | Atlas Network Access doesn't allow `0.0.0.0/0`, or `MONGO_URI` is wrong in the API's Environment tab. |
+
+**Running locally**
 
 | Problem | Fix |
 |---|---|
@@ -307,7 +335,7 @@ curl -X POST http://localhost:5000/api/tasks \
 | `npm error ENOENT package.json` | Run commands from the project root, the folder that contains `client`, `server` and `package.json`. |
 
 ## Adding real screenshots
-1. Run the app, then capture the login page and the dashboard (on Windows: `Win + Shift + S`).
+1. Open the [live app](https://task-manager-1-w7x5.onrender.com) (or a local copy), then capture the login page and the dashboard (on Windows: `Win + Shift + S`).
 2. Save them as `docs/login.png` and `docs/dashboard.png`.
 3. In this README, change the two `<img src="docs/preview-...svg">` lines to point at the PNG files.
 
