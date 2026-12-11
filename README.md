@@ -46,12 +46,12 @@ Create an account with your name, an email and a password of at least 8 characte
 
 ## Preview
 
-> The images below are illustrations of the interface. See [Adding real screenshots](#adding-real-screenshots) to replace them with captures from your running app.
+> The images below are illustrations of the interface.
 
 <table>
   <tr>
-    <td align="center" width="38%"><b>Log in / Register</b><br><img src="docslogin.png" alt="Login screen"></td>
-    <td align="center" width="62%"><b>Dashboard</b><br><img src="docsdashboard.png" alt="Task dashboard"></td>
+    <td align="center" width="38%"><b>Log in / Register</b><br><img src="docs/preview-login.svg" alt="Login screen"></td>
+    <td align="center" width="62%"><b>Dashboard</b><br><img src="docs/preview-dashboard.svg" alt="Task dashboard"></td>
   </tr>
 </table>
 
@@ -334,10 +334,6 @@ TaskFlow is deployed on **[Render](https://render.com)** as two services, with t
 | `Port 5173 is in use` | An old copy is still running. Close it, or use the new port Vite prints. |
 | `npm error ENOENT package.json` | Run commands from the project root, the folder that contains `client`, `server` and `package.json`. |
 
-## Adding real screenshots
-1. Open the [live app](https://task-manager-1-w7x5.onrender.com) (or a local copy), then capture the login page and the dashboard (on Windows: `Win + Shift + S`).
-2. Save them as `docs/login.png` and `docs/dashboard.png`.
-3. In this README, change the two `<img src="docs/preview-...svg">` lines to point at the PNG files.
 
 ## Roadmap
 - [ ] Tags and projects
