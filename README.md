@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/36229385/README.1.md)
 <p align="center">
   <img src="docs/banner.svg" alt="TaskFlow: a full-stack MERN task and productivity manager" width="100%">
 </p>
@@ -25,9 +24,9 @@ TaskFlow is a full-stack task and productivity manager built with the **MERN** s
 
 **Try it here: [task-manager-1-w7x5.onrender.com](https://task-manager-1-w7x5.onrender.com)**
 
-Register with any email and password (at least 8 characters) to get your own private task list. No setup needed.
+Register with any email and a password of at least 8 characters to get your own private task list. No setup needed.
 
-> Hosted on Render's free tier. If the app has been idle, the first request can take up to a minute while the server wakes up. After that it's fast.
+> Hosted on Render's free tier. If the app has been idle, the first load can take up to a minute while the server wakes up.
 
 ## Table of contents
 - [Live demo](#live-demo)
@@ -286,16 +285,14 @@ curl -X POST http://localhost:5000/api/tasks \
 
 **Database:** MongoDB Atlas. Allow your host's outbound IPs under Network Access.
 
-This project is live on **[Render](https://render.com)**.
-
-**API (Render Web Service)**
+**API (Render, Railway or similar)**
 - Root directory: `server`, build command `npm install`, start command `npm start`
 - Set `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `CLIENT_URL` (your frontend URL) as environment variables
 
-**Client (Render Static Site, Vercel or Netlify)**
+**Client (Vercel, Netlify or similar)**
 - Root directory: `client`, build command `npm run build`, output directory `dist`
 - Set `VITE_API_URL` to your API URL ending in `/api`
-- Add a rewrite of all routes to `index.html` so React Router works on refresh (on Render: **Redirects/Rewrites → Source `/*`, Destination `/index.html`, Action `Rewrite`**)
+- Add a rewrite of all routes to `index.html` so React Router works on refresh
 
 ## Troubleshooting
 
